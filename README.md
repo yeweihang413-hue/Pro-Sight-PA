@@ -1,6 +1,6 @@
 # Pro Sight PA
 
-[产品官网](https://pro-sight-pa.pages.dev/) · [下载 v0.4.5 Beta](https://github.com/yeweihang413-hue/Pro-Sight-PA/releases/tag/v0.4.5) · [更新记录和测试结果](CHANGELOG.md) · [反馈](https://github.com/yeweihang413-hue/Pro-Sight-PA/issues)
+[产品官网](https://pro-sight-pa.pages.dev/) · [下载 v0.4.6 Beta](https://github.com/yeweihang413-hue/Pro-Sight-PA/releases/tag/v0.4.6) · [更新记录和测试结果](CHANGELOG.md) · [反馈](https://github.com/yeweihang413-hue/Pro-Sight-PA/issues)
 
 面向现场扩声的独立 Mac 工具。左右同步扫频，在九个听众位置采集响应，比较覆盖差异并为 PA 输出生成最多六段参数均衡建议。本仓库用于发布安装包和文档。
 
@@ -28,14 +28,18 @@
 4. **调整电平后锁定设置**　以右侧 MIC 扫频峰值为准，目标为 −24 至 −10 dBFS，可瞄准 −18 dBFS。信号偏低时先查路由和话放，尽量降低环境噪声。不要为解锁而盲目提高 PA 音量。通过后 30 秒内点「进入测量」。整个测量及复测过程保持麦克风朝向、高度、话放增益、测试信号电平、PA 音量和路由一致。
 5. **测量九个位置**　按前、中、后各排的左、中、右选取有代表性的座位。先选与麦克风实际位置对应的卡片，再点「扫频测量」。每点自动扫三次，约 16 秒。保持静止，等绿色「已完成」和计数更新。移动麦克风后选下一张卡片或「下一待测」，再开始扫频。试扫不计入九点。失败时排除干扰后重测，已存位置须确认覆盖，新结果合格才会替换。
 6. **分析**　「频响」便于比较音色，「电平」保留增益差，覆盖热图按各点相对于中位数的电平着色。绿色曲线是当前测量，橙色是多点中位数，蓝色是目标，白色是校正预测。仅局部座位异常时，先查朝向、遮挡和覆盖；左右同时播放测得的是全系统合成响应，无法凭它区分某只音箱的问题。
-7. **校正**　至少三个合格点才拟合 EQ，建议测齐九点后再决定。可先看「平直」，按用途试听「讲道」「敬拜」「音乐」，或自定义倾斜。先导出 CSV，人工核对频率、增益和 Q。内置参考不写入调音台。在静音状态下将合理的参数应用到实际驱动 PA 的左右输出，如已正确路由的立体声 Matrix，保持两侧一致，不覆盖分频或保护滤波。已有系统校正时应评估叠加效果。
+7. **校正**　至少三个合格点才拟合 EQ，建议测齐九点后再决定。可先看「平直」，按用途试听「讲道」「敬拜」「音乐」，或自定义倾斜。先选择「导出 CSV → EQ 参数」，人工核对频率、增益和 Q。内置参考不写入调音台。在静音状态下将合理的参数应用到实际驱动 PA 的左右输出，如已正确路由的立体声 Matrix，保持两侧一致，不覆盖分频或保护滤波。已有系统校正时应评估叠加效果。
 8. **复测**　点「保留 A，开始复测」，将之前的实测曲线保留为 A。用相同的测点、朝向、增益和音量记录 B。选择已完成的同一位置，点「复测对比」或「IR / 对比」比较前后。最后以实际讲道和音乐走场试听。确认改善后另存新场景，保留原场景以便回退。
 
 ## 数据保存
 
 灰色待测、蓝色测量中、绿色已完成、红色测量失败。重测失败仍显示上次有效结果。界面中的清空会删除本轮 A/B 测点和对应的本机备份。
 
-合格测点自动保存至最近一轮本机备份。重新打开时先接回原声卡，在停止状态点「恢复上次测点」，核对输出和增益后重新试扫。恢复不播放声音。首次合格的新测点会替换上一轮备份。若提示备份未更新，请勿退出。CSV 只含 EQ 建议。
+合格测点自动保存至最近一轮本机备份。重新打开时先接回原声卡，在停止状态点「恢复上次测点」，核对输出和增益后重新试扫。恢复不播放声音。首次合格的新测点会替换上一轮备份。若提示备份未更新，请勿退出。已有测点时，重测失败也会更新备份，保留原记录。
+
+## 导出测点数据
+
+完成一个测点后即可选择「导出 CSV → 测点频响与 A/B 差值」。每个位置列出 120 个频带。首次测量在 A 列，保留基线后复测的数据在 B 列。B 减 A 为正表示该频带增益上升。无效或未测的数据留空，差值仅在两次均有效时显示。重测失败时，表格会标记保留的旧值。比较时请保持位置、增益与参考一致。
 
 首次启动时，如已有旧版备份，仅复制其中兼容的全系统立体声测点。新版使用独立文件，不改动旧版原备份。
 
@@ -64,5 +68,7 @@ Pro Sight PA is a standalone stereo PA measurement tool with a Chinese interface
 1. Save the console scene. Work in an empty venue with PA gain down. Route stereo outputs through the system under test. Keep the measurement microphone out of all playback sends and direct monitoring.
 2. Choose the interface, MIC input and stereo output. Use the built-in sweep for magnitude measurements. Optionally import a matching microphone response in Hz and dB, relative to 1 kHz. Do not load inverse EQ. A synchronous electrical reference on the same input device is required for phase, impulse response and delay.
 3. Start the input check and run a trial sweep. Aim for a MIC peak near −18 dBFS within the −24 to −10 dBFS range. This is a digital level, not SPL. Enter measurement within 30 seconds of passing.
-4. Sample nine representative seats at ear height. Each position uses three sweeps. Keep gain, orientation and routing fixed. Review shared peaks, export CSV and check proposed cuts against existing output filters. Keep protection filters intact.
+4. Sample nine representative seats at ear height. Each position uses three sweeps. Keep gain, orientation and routing fixed. Review shared peaks, export EQ parameters as CSV and check proposed cuts against existing output filters. Keep protection filters intact.
 5. Keep A as the baseline, then repeat at the same seats for B. Verify by listening. Built-in reference mode never writes EQ. Optional console control has only been tested against a simulator.
+
+After the first saved seat, use 导出 CSV to export frequency responses. A holds the original measurement and B the retest. B minus A is available only when both readings pass the quality check. Empty cells indicate missing or rejected data.
