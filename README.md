@@ -1,6 +1,6 @@
 # Pro Sight PA
 
-[产品官网](https://pro-sight-pa.pages.dev/) · [下载 v0.4.6 Beta](https://github.com/yeweihang413-hue/Pro-Sight-PA/releases/tag/v0.4.6) · [更新记录和测试结果](CHANGELOG.md) · [反馈](https://github.com/yeweihang413-hue/Pro-Sight-PA/issues)
+[产品官网](https://pro-sight-pa.pages.dev/) · [下载 v0.4.7 Beta](https://github.com/yeweihang413-hue/Pro-Sight-PA/releases/tag/v0.4.7) · [更新记录和测试结果](CHANGELOG.md) · [反馈](https://github.com/yeweihang413-hue/Pro-Sight-PA/issues)
 
 面向现场扩声的独立 Mac 工具。左右同步扫频，在九个听众位置采集响应，比较覆盖差异并为 PA 输出生成最多六段参数均衡建议。本仓库用于发布安装包和文档。
 
